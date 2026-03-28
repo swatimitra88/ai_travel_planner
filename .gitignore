@@ -1,0 +1,49 @@
+# Environment files — NEVER commit secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+*.pyc
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+*.local
+
+# Logs
+*.log
+logs/
+backend/app/logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Database
+*.db
+*.sqlite3
+
+# Audio temp files
+*.mp3
+*.wav
+*.ogg
+/tmp/
