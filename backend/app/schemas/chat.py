@@ -38,8 +38,8 @@ class DestinationCardData(BaseModel):
     best_months: Optional[str]
     duration_recommended: Optional[str]
     atlas_pitch: Optional[str]
-    atlas_highlights: Optional[str]
-    atlas_cautions: Optional[str]
+    atlas_highlights: Optional[List[str]]
+    atlas_cautions: Optional[List[str]]
     avg_rating: Optional[float]
     highlight_tags: Optional[List[str]] = []
     media_url: Optional[str] = None

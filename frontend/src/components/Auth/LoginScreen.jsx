@@ -4,7 +4,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { Phone, Mail, ArrowRight, RefreshCw } from 'lucide-react'
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
+const BASE_URL = import.meta.env.VITE_API_URL || '/api/v1'
 
 const TRUST_POINTS = [
   { icon: '✈️', text: '500+ curated destinations worldwide' },

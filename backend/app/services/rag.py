@@ -114,7 +114,7 @@ Atlas's Pitch: {dest.atlas_pitch or 'N/A'}
 Highlights: {', '.join(highlights) if highlights else 'N/A'}
 Cautions: {', '.join(cautions) if cautions else 'N/A'}
 
-Rating: {dest.avg_rating:.1f}/5 ({dest.review_count} reviews) if dest.avg_rating else 'N/A'
+Rating: {f"{dest.avg_rating:.1f}/5 ({dest.review_count} reviews)" if dest.avg_rating else "N/A"}
 Tags: {', '.join(tags) if tags else 'N/A'}
 """
         context_parts.append(part)

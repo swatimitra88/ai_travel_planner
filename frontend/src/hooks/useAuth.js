@@ -3,7 +3,7 @@
  */
 import { useState, useEffect, useCallback } from 'react'
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
+const BASE_URL = import.meta.env.VITE_API_URL || '/api/v1'
 const TOKEN_KEY = 'atlas_auth_token'
 const USER_KEY  = 'atlas_auth_user'
 

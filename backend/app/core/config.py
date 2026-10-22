@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     database_max_overflow: int = 20
 
     # CORS — accepts comma-separated string from env or a list
-    cors_origins: List[str] = ["http://localhost:3000", "http://localhost:5173"]
+    cors_origins: List[str] = ["http://localhost:3000", "http://localhost:5173", "http://localhost:5175"]
 
     @field_validator("cors_origins", mode="before")
     @classmethod

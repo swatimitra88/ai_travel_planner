@@ -1,7 +1,7 @@
 """
 Destination and related models for the travel planner database.
 """
-from sqlalchemy import Column, String, Integer, BigInteger, Boolean, DateTime, Text, Float, ARRAY
+from sqlalchemy import Column, String, Integer, BigInteger, Boolean, DateTime, Text, Float, ARRAY, ForeignKey
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
@@ -54,7 +54,7 @@ class DestinationMedia(Base):
     __tablename__ = "destination_media"
 
     id = Column(String(50), primary_key=True)
-    destination_id = Column(String(50), nullable=False)
+    destination_id = Column(String(50), ForeignKey("destinations.id"), nullable=False)
     asset_type = Column(String(20))   # PHOTO, VIDEO
     asset_url = Column(Text)
     caption = Column(String(255))
@@ -66,7 +66,7 @@ class TravelPackage(Base):
     __tablename__ = "travel_packages"
 
     id = Column(String(50), primary_key=True)
-    destination_id = Column(String(50), nullable=False)
+    destination_id = Column(String(50), ForeignKey("destinations.id"), nullable=False)
     package_name = Column(String(255))
     operator_name = Column(String(255))
     duration_days = Column(Integer)
