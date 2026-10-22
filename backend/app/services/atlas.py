@@ -266,5 +266,5 @@ async def stream_atlas_response(
         logger.error("atlas_stream_error", session_id=session_id, error=str(e), exc_info=True)
         yield StreamEvent(
             event=StreamEventType.ERROR,
-            data={"message": "I encountered an error. Please try again.", "error": str(e)}
+            data={"message": "I encountered an error. Please try again."}
         )

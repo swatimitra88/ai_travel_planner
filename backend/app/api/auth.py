@@ -71,8 +71,11 @@ async def request_otp(request: OTPRequest, db: AsyncSession = Depends(get_db)):
     await db.commit()
     logger.info("otp_sent", identifier=request.identifier, identifier_type=request.identifier_type)
 
-    # In dev, return the OTP directly. In prod, send via SMS/email.
-    return {"message": "OTP sent", "dev_otp": otp}
+    from app.core.config import settings
+    response: dict = {"message": "OTP sent"}
+    if settings.app_env == "development":
+        response["dev_otp"] = otp
+    return response
 
 
 @router.post("/verify-otp")
