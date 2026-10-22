@@ -578,15 +578,17 @@ Uses Wanderlog today but frustrated by the 5-message AI cap and no booking integ
 |-------|-----------|
 | Frontend | React + Vite (PWA) |
 | Backend | FastAPI (Python) |
-| Database | PostgreSQL + Redis (caching) |
-| AI | Claude Sonnet 4.6 (Anthropic API) |
+| Database | PostgreSQL (Redis TBD — in PRD but not yet in code) |
+| AI | OpenAI GPT-4o (gpt-4o via OpenAI API — not Claude) |
 | TTS / Audio | ElevenLabs API |
 | Maps | Mapbox GL JS (→ OpenStreetMap fallback if cost >$500/mo) |
 | Place Verification | Google Places API |
 | Flight Data | Amadeus API |
-| Auth | Supabase Auth |
+| Auth | Custom OTP (phone + email) — Supabase Auth migration TBD |
 | Hosting | Railway or Render |
 | Realtime Alerts | AviationStack (flights) + Google Places webhooks |
+
+> **Note:** Auth is currently a custom OTP system (not Supabase Auth as originally specified). Redis is in PRD but not in codebase — decision pending. AI provider is OpenAI, not Anthropic.
 
 ---
 
@@ -701,6 +703,62 @@ Uses Wanderlog today but frustrated by the 5-message AI cap and no booking integ
 - Multi-language support (English only at launch)
 - WhatsApp integration (Phase 2)
 - Video narration (audio only at MVP)
+
+---
+
+## 13. AI Character — Hamsafar
+
+The AI presents as a single unified character — not a generic chatbot, not multiple personas.
+
+### Visual identity
+- **Shape:** Animated terracotta orb (`#c17a5e` → `#a0522d` gradient), three concentric pulse rings, floating animation, blinking eyes
+- **Mood states:** happy (default) · thinking (dots) · excited (wider smile)
+- **Reference:** Inspired by Meta AI Muse and OpenAI dots — organic, warm, alive-feeling
+
+### Voice + personality
+- Speaks AND chats — both voice and text available from the same interface
+- Tone: like a well-travelled best friend, never transactional
+- Never says "I can help you with that" — always reacts with personality first
+- Example copy: "psst — I've been to 500+ destinations and I never get tired of planning trips 🌍"
+- Input placeholder: "spill the dream… I'll make it real ✨"
+
+### Multi-agent backend (single face, specialist agents behind)
+The user always talks to Hamsafar. Internally, Hamsafar routes to specialist agents:
+
+| Agent | Responsibility |
+|-------|---------------|
+| Planner agent | Day-by-day itineraries, destination suggestions |
+| Budget agent | Cost calculation, deals, spend tracking |
+| Booking agent | Flights + hotels via Amadeus / Skyscanner |
+| Companion agent | Live trip mode — alerts, gate info, local tips |
+| Social agent | Captions, reviews, trip summary post-trip |
+
+User never sees the handoff. This is the target architecture.
+
+---
+
+## 14. Go-to-Market Plan
+
+### Phase 0 — Build in Public (weeks 1–8)
+- Live-code Hamsafar on Substack / Medium series
+- Target: 500 waitlist signups
+- Channels: X/LinkedIn dev audience, r/solotravel, r/digitalnomad, ProductHunt "coming soon"
+- Hook: "Building an AI travel planner for the South Asian diaspora — in public"
+
+### Phase 1 — MVP Launch (weeks 8–12)
+**Pricing:**
+- Free: 3 trip plans/month, no booking, no audio guides
+- Pro: ₹499/month ($7) — unlimited trips, audio guides, Go Local, partner matching
+
+**Viral hooks:**
+- Trust badges ("Hamsafar verified this info 3 days ago") — shareable credibility
+- Diaspora positioning ("finally an AI that knows you need a visa")
+- Go Local mode — hidden gems nobody else shows
+
+### Phase 2 — PMF Validation (weeks 12–20)
+- North star metric: Weekly Active Planners (WAPs)
+- Target: 40% Week 4 retention
+- Activation: first completed itinerary within 3 minutes
 
 ---
 
