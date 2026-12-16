@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Hamsafar, a warm terracotta orb with a friendly face">
+  <defs>
+    <radialGradient id="body" cx="38%" cy="32%" r="75%">
+      <stop offset="0%" stop-color="#D9957A"/>
+      <stop offset="55%" stop-color="#C17A5E"/>
+      <stop offset="100%" stop-color="#A0522D"/>
+    </radialGradient>
+  </defs>
+  <circle cx="90" cy="90" r="78" fill="none" stroke="#C17A5E" stroke-width="1" opacity="0.18">
+    <animate attributeName="r" values="76;80;76" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.12;0.3;0.12" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="90" cy="90" r="64" fill="none" stroke="#C17A5E" stroke-width="1.5" opacity="0.3">
+    <animate attributeName="r" values="62;66;62" dur="3s" begin="0.3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.2;0.45;0.2" dur="3s" begin="0.3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="90" cy="90" r="52" fill="none" stroke="#C17A5E" stroke-width="1" opacity="0.25">
+    <animate attributeName="r" values="51;54;51" dur="3s" begin="0.6s" repeatCount="indefinite"/>
+  </circle>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -6; 0 0" dur="4s" repeatCount="indefinite"/>
+    <circle cx="90" cy="90" r="40" fill="url(#body)"/>
+    <ellipse cx="80" cy="84" rx="3.5" ry="5" fill="#fff">
+      <animate attributeName="ry" values="5;5;0.4;5;5" keyTimes="0;0.9;0.94;0.98;1" dur="4s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="100" cy="84" rx="3.5" ry="5" fill="#fff">
+      <animate attributeName="ry" values="5;5;0.4;5;5" keyTimes="0;0.9;0.94;0.98;1" dur="4s" repeatCount="indefinite"/>
+    </ellipse>
+    <path d="M79 97 Q90 106 101 97" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>
