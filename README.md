@@ -46,13 +46,15 @@ Hamsafar is built around these travelers from day one, and it's honest about wha
 
 ## Meet Hamsafar
 
+> 🟠 **Coming soon.** The character below is designed but not built yet. Today you chat with Hamsafar by text; the face, moods and voice are next on the roadmap.
+
 Hamsafar isn't a search box. It's one character with a face, a voice and a personality.
 
 | | |
 |---|---|
 | **Look** | A warm terracotta orb with breathing pulse rings and eyes that blink |
 | **Moods** | *happy* when idle · *hmm…* while thinking · *excited!* when it finds something great |
-| **Voice** | It chats **and** speaks. Tap the mic and just talk to it |
+| **Voice** | It'll chat **and** speak. Tap the mic and just talk to it |
 | **Tone** | Playful, warm, honest. Reacts like a friend first, then gives you the practical details |
 
 A few things Hamsafar says:
