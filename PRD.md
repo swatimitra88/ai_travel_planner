@@ -1,7 +1,7 @@
 # Hamsafar — Product Requirements Document (PRD)
-**Version:** 2.0  
-**Date:** June 2026  
-**Status:** Draft
+**Version:** 2.1  
+**Last updated:** December 2026  
+**Status:** Draft (living document)
 
 ---
 
@@ -10,7 +10,7 @@
 Travel planning in 2026 is broken in three ways:
 
 **Problem 1 — AI tools lie confidently.**  
-52% of users report receiving factually wrong AI recommendations — closed restaurants, wrong opening hours, invented attractions, outdated visa rules. Users cannot trust AI outputs and spend 30–60 extra minutes manually verifying every suggestion. One wrong recommendation can ruin or strand a traveler.
+In our review of public feedback on AI travel planners (Reddit, App Store, Product Hunt, Trustpilot), wrong facts were the most common complaint — closed restaurants, wrong opening hours, invented attractions, outdated visa rules. Users cannot trust AI outputs, so they double-check every suggestion by hand. One wrong recommendation can ruin a day or strand a traveler.
 
 **Problem 2 — No single tool covers the full journey.**  
 The most common advice on r/travel is to use two apps: Wanderlog for planning, TripIt for tracking bookings. Planners can't book. Bookers can't plan. Users juggle 4–5 apps for one trip — the handoff between inspiration → itinerary → booking → in-destination is completely broken.
@@ -19,7 +19,7 @@ The most common advice on r/travel is to use two apps: Wanderlog for planning, T
 No tool remembers that you hate hostels, prefer window seats, are vegetarian, hold an OCI card, or visited Japan last year. Every session is a blank slate. Recommendations remain generic rather than personal.
 
 **Compounding problem — South Asian and diaspora travelers are ignored.**  
-1.8 billion people in India, Pakistan, Bangladesh, Sri Lanka, and their global diaspora (UK, UAE, USA, Canada) have zero AI travel tools built for their context: visa complexity for Indian passport holders, multi-city family travel, budget-consciousness, vegetarian dietary needs, halal food requirements, and WhatsApp-native communication patterns.
+Close to 2 billion people live in India, Pakistan, Bangladesh and Sri Lanka, with large diaspora communities in the UK, UAE, USA and Canada, yet almost no AI travel tools are built for their context: visa complexity for Indian passport holders, multi-city family travel, budget-consciousness, vegetarian dietary needs, halal food requirements, and WhatsApp-native communication patterns.
 
 ---
 
@@ -116,7 +116,7 @@ First-time international traveler. Budget-conscious ($800 total). Overwhelmed by
 Couple planning annual international trip. Meera wants culture, Rohan wants food. Currently plan on a shared Google Sheet. Want an app that handles compromise for them.
 
 ### Persona 4 — Aisha, 24, Dubai (Secondary)
-Solo South Asian female traveler. Needs halal food filters, safe solo travel tips, and travel partner matching. Parindey-style partner matching is a primary draw.
+Solo South Asian female traveler. Needs halal food filters, safe solo travel tips, and travel partner matching. Travel partner matching is a primary draw.
 
 ### Persona 5 — Tech-savvy global traveler, 28–40 (Secondary)
 Uses Wanderlog today but frustrated by the 5-message AI cap and no booking integration. Will switch to any tool with a better end-to-end experience. Not brand-loyal.
@@ -337,7 +337,7 @@ Uses Wanderlog today but frustrated by the 5-message AI cap and no booking integ
 
 ---
 
-### Screen 5 — Audio Narration (CYA Layer)
+### Screen 5 — Audio Narration
 
 **Purpose:** Hamsafar narrates each place as a voice message, surfaced in chat. Inspired by CYA On The Road. Makes sightseeing feel like having a guide in your ear.
 
@@ -373,7 +373,7 @@ Uses Wanderlog today but frustrated by the 5-message AI cap and no booking integ
 
 ---
 
-### Screen 6 — Go Local Mode (Popsicle Layer)
+### Screen 6 — Go Local Mode
 
 **Purpose:** Switch from tourist-track recommendations to hidden gems at local prices. Toggle on/off from chat or quick chip.
 
@@ -407,7 +407,7 @@ Uses Wanderlog today but frustrated by the 5-message AI cap and no booking integ
 
 ---
 
-### Screen 7 — Find Your Hamsafar (Partner Matching — Parindey Layer)
+### Screen 7 — Find Your Hamsafar (Partner Matching)
 
 **Purpose:** Match solo travelers heading to the same destination at the same time. Built specifically for South Asian solo travelers who want a hamsafar (fellow traveler), not just a travel buddy app.
 
@@ -440,7 +440,7 @@ Uses Wanderlog today but frustrated by the 5-message AI cap and no booking integ
 
 ---
 
-### Screen 8 — Achievements & Badges (Oloha Layer)
+### Screen 8 — Achievements & Badges
 
 **Purpose:** Gamification layer that rewards travel behaviors and reveals the user's travel personality. Makes Hamsafar sticky beyond individual trips.
 
@@ -574,21 +574,21 @@ Uses Wanderlog today but frustrated by the 5-message AI cap and no booking integ
 
 ## 9. Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | React + Vite (PWA) |
-| Backend | FastAPI (Python) |
-| Database | PostgreSQL (Redis TBD — in PRD but not yet in code) |
-| AI | OpenAI GPT-4o (gpt-4o via OpenAI API — not Claude) |
-| TTS / Audio | ElevenLabs API |
-| Maps | Mapbox GL JS (→ OpenStreetMap fallback if cost >$500/mo) |
-| Place Verification | Google Places API |
-| Flight Data | Amadeus API |
-| Auth | Custom OTP (phone + email) — Supabase Auth migration TBD |
-| Hosting | Railway or Render |
-| Realtime Alerts | AviationStack (flights) + Google Places webhooks |
+| Layer | Technology | Status |
+|-------|-----------|--------|
+| Frontend | React + Vite | ✅ In use · installable PWA planned |
+| Backend | FastAPI (Python) | ✅ In use |
+| Database | PostgreSQL | ✅ In use · Redis caching under evaluation |
+| AI | OpenAI GPT-4o for replies, GPT-4o-mini for reading trip details | ✅ In use |
+| Auth | One-time code by phone or email | ✅ In use · SMS and email delivery next |
+| TTS / Audio | ElevenLabs API | 🗓️ Planned |
+| Maps | Mapbox GL JS (OpenStreetMap fallback if cost exceeds $500/month) | 🗓️ Planned |
+| Place Verification | Google Places API | 🗓️ Planned |
+| Flight Data | Amadeus API | 🗓️ Planned |
+| Hosting | Railway or Render | 🗓️ Planned |
+| Realtime Alerts | AviationStack (flights) + Google Places webhooks | 🗓️ Planned |
 
-> **Note:** Auth is currently a custom OTP system (not Supabase Auth as originally specified). Redis is in PRD but not in codebase — decision pending. AI provider is OpenAI, not Anthropic.
+> **Note:** sign-in is a custom one-time-code system rather than Supabase Auth as first specified. Whether to migrate, and when to add Redis, are listed under Open Questions.
 
 ---
 
@@ -762,7 +762,7 @@ User never sees the handoff. This is the target architecture.
 
 ---
 
-## 12. Open Questions
+## 15. Open Questions
 
 1. Which OTA API for booking — Amadeus (full API, complex) or Skyscanner Affiliate (simpler, less control)?
 2. Google Places API vs. Foursquare for place verification — cost vs. data quality tradeoff?
@@ -771,3 +771,5 @@ User never sees the handoff. This is the target architecture.
 5. Should the Go Local dataset be manually curated or community-contributed from day one?
 6. ElevenLabs voice selection — single Hamsafar voice or personalized per user preference?
 7. Partner matching safety verification — phone-only or allow social OAuth (Google, LinkedIn)?
+8. Keep the custom one-time-code sign-in or move to Supabase Auth?
+9. Add Redis for session caching now, or once traffic needs it?

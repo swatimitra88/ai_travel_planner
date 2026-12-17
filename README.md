@@ -31,6 +31,19 @@ There are no menus to dig through. Everything happens in one conversation, and t
 
 ---
 
+## At a glance
+
+| | |
+|---|---|
+| **Who it's for** | South Asian travelers and the diaspora in the UK, UAE, US and Canada |
+| **The problem** | Planning a trip means juggling many apps, AI planners can be confidently wrong, and few tools are built for Indian passports, rupee budgets or vegetarian and halal food |
+| **The product** | One warm AI companion you chat with to dream, plan, book and share a trip |
+| **Built so far** | A working chat planner that picks up trip details, searches destinations and streams replies with destination cards, budget breakdowns and trip requests, plus password-free sign-in |
+| **Next** | The Hamsafar character with voice, day-by-day itineraries and booking in chat |
+| **Read more** | [Product requirements (PRD)](PRD.md) · [User workflows](docs/WORKFLOWS.md) |
+
+---
+
 ## Why Hamsafar exists
 
 Planning a trip today means juggling a pile of apps, and the AI tools that promise to help often get it wrong.
@@ -77,7 +90,7 @@ Behind that one friendly face, separate specialist agents take care of planning,
 | 🧠 **Remembers the conversation** | Your budget, travelers, dates and style carry through the chat, so you never repeat yourself |
 | ⚡ **Quick replies** | One-tap suggestions to keep the conversation moving |
 | 📝 **Save a trip request** | Pick a destination and send a trip request with your dates and group size |
-| 🔐 **Password-free login** | Sign in with a one-time code by phone or email |
+| 🔐 **Password-free login** | Sign in with a one-time code by phone or email. Sending the code by SMS or email comes next; in development it shows on screen |
 
 ### On the roadmap
 | Feature | What it'll do |
@@ -116,6 +129,8 @@ flowchart LR
 2. **Search.** Matching destinations are pulled from the database using those details.
 3. **Respond.** The AI writes a reply in Hamsafar's voice, grounded in that destination data rather than made up.
 4. **Stream.** Text, destination cards, quick replies and budget breakdowns stream into the chat as they're ready.
+
+Step-by-step user journeys, including sign-in, planning and trip requests, are in **[docs/WORKFLOWS.md](docs/WORKFLOWS.md)**.
 
 ### Where it's heading: one face, many agents
 
@@ -159,7 +174,7 @@ frontend/
   src/
     components/   chat window, message bubbles, destination cards, login
     hooks/        chat and auth state
-docs/             images for this README
+docs/             user workflows and images for this README
 PRD.md            full product requirements
 start.sh          starts backend and frontend together
 ```
@@ -213,5 +228,7 @@ Set these in `backend/.env`. The required ones have no default.
 ## Status
 
 Hamsafar is an early build, developed in public. The chat planner works end to end with a starter set of destinations, and the character, itineraries and booking are next.
+
+Hamsafar's working name was **Atlas**, so the current screens and parts of the code still use that name. Rebranding the app to Hamsafar is part of the next build.
 
 <p align="center"><i>Your trip. Your way. Your hamsafar. ✦</i></p>
