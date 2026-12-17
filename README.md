@@ -44,6 +44,16 @@ There are no menus to dig through. Everything happens in one conversation, and t
 
 ---
 
+## A first look
+
+<p align="center">
+  <img src="docs/mockups.png" width="100%" alt="Three phone mockups of Hamsafar: a postcard-style welcome screen, a chat with a Kyoto destination card, and voice mode with a budget breakdown" />
+</p>
+
+<p align="center"><i>Design mockups of the planned Hamsafar experience: say hello, plan it in one chat, or just talk.<br/>The current build is an earlier, text-only version of the chat.</i></p>
+
+---
+
 ## Why Hamsafar exists
 
 Planning a trip today means juggling a pile of apps, and the AI tools that promise to help often get it wrong.
